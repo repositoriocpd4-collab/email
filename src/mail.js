@@ -39,6 +39,12 @@ export function initials(name = '') {
   return name.split(/\s+/).filter(Boolean).slice(0, 2).map(p => p[0]).join('').toUpperCase();
 }
 
+export function resolveUserProfile(user, fallbackName = 'Usuário') {
+  const configuredName = String(user?.name || '').replace(/\s+/g, ' ').trim();
+  const name = configuredName || fallbackName;
+  return { name, configuredName, initials: initials(name) || 'U' };
+}
+
 export function formatTime(date) {
   const d = new Date(date);
   const today = new Date();

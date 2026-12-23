@@ -56,3 +56,15 @@ body{-webkit-font-smoothing:antialiased}
 @media(max-width:740px){.account-item{height:40px}.accounts-heading>span:first-child{font-size:9px}.account-info small{font-size:10px}.account-info strong{font-size:12px}.search-field input{font-size:11px}.page-heading p{font-size:11px}.stat-card small{font-size:8px}.stat-card strong{font-size:23px}.stat-card .stat-fraction{font-size:18px}.message-top strong{font-size:12px}.message-top time{font-size:10px}.message-subject{font-size:11px}.message-preview{font-size:10px}.account-tag{font-size:8px}.email-row{min-height:105px}.list-tabs>button{font-size:11px;padding:0 13px}.reader-subject{font-size:22px}.reply-top select{font-size:8px}.reply-top>label{font-size:8px}.reply-top>span{font-size:10px}.recipient-line{font-size:10px}.sender-identity>span{font-size:10px}.sender-identity strong{font-size:12px}.compose-field>input,.compose-field>select{font-size:11px}.compose-body{font-size:12px}.compose-field>span,.compose-field>label{font-size:10px}.workspace-footer,.workspace-footer>button{font-size:8px}.reply-demo{font-size:7px}.settings-note p{font-size:9px}.toggle-copy small{font-size:9px}.account-mode-note{font-size:10px}}
 @media(max-width:740px){.topbar-actions>.tooltip-anchor:last-child{display:inline-flex}.topbar-actions .icon-button{width:30px;height:32px}}
 @media(hover:none){.row-selector input{opacity:1;width:15px;height:15px;top:4px}.row-selector .unread-dot{display:none}.row-selector{width:21px;min-width:21px}.row-star{opacity:1}}
+.profile>.tooltip-anchor{flex:1;min-width:0;display:flex}
+.profile-trigger{display:flex;align-items:center;gap:10px;min-width:0;flex:1;text-align:left;padding:4px 6px;margin:-4px -6px;border-radius:10px;transition:background .15s ease}
+.profile-trigger:hover{background:var(--surface-2)}
+.profile-trigger:focus-visible{outline:2px solid var(--blue);outline-offset:1px}
+.profile-text strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.sidebar-collapsed .profile>.tooltip-anchor{flex:0}
+.sidebar-collapsed .profile-trigger{flex:0;padding:0;margin:0;justify-content:center}
+.setting-input{flex-wrap:wrap;margin-top:0}
+.profile-name-input{flex:1 1 190px;min-width:160px;height:36px;padding:0 11px;border:1px solid var(--border-strong);border-radius:8px;background:var(--surface);color:var(--text);font-size:12px;transition:border-color .15s ease,box-shadow .15s ease}
+.profile-name-input:focus{outline:none;border-color:var(--blue);box-shadow:0 0 0 3px #3579f51c}
+.profile-name-input:disabled{opacity:.7;cursor:not-allowed}
+@media(max-width:740px){.sidebar-collapsed .profile>.tooltip-anchor{flex:1}.sidebar-collapsed .profile-trigger{flex:1;padding:4px 6px;margin:-4px -6px;justify-content:flex-start}}

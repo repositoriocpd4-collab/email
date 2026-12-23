@@ -28,13 +28,19 @@ function Tool({ icon: Icon, label, shortcut, active = false, disabled = false, o
   return <Tooltip label={label} shortcut={shortcut}><button type="button" className={`rich-tool ${active ? 'active' : ''}`} aria-label={label} aria-pressed={active} disabled={disabled} onMouseDown={e => e.preventDefault()} onClick={onClick} {...props}>{Icon && <Icon size={16} strokeWidth={1.8}/>} {children}</button></Tooltip>;
 }
 
-const RichTextEditor = forwardRef(function RichTextEditor({ value, onChange, label = 'Corpo da mensagem', placeholder = 'Escreva sua mensagem...', compact = false, disabled = false, onAttach, footerStart, footerEnd, children, notify }, ref) {
+const RichTextEditor = forwardRef(function RichTextEditor({ value, onChange, label = 'Corpo da mensagem', placeholder = 'Escreva sua mensagem...', compact = false, disabled = false, userName = '', onAttach, footerStart, footerEnd, children, notify }, ref) {
   const [formatVisible, setFormatVisible] = useState(true);
   const [panel, setPanel] = useState(null);
   const [linkUrl, setLinkUrl] = useState(''); const [linkText, setLinkText] = useState(''); const [linkError, setLinkError] = useState('');
-  const [signature, setSignature] = useState('Atenciosamente,\nJoe Amado');
+  const formatDefaultSignature = name => name.trim() ? `Atenciosamente,\n${name.trim()}` : 'Atenciosamente,';
+  const [signature, setSignature] = useState(() => formatDefaultSignature(userName));
+  const signatureEdited = useRef(false);
   const areaRef = useRef(null); const imageRef = useRef(null); const urlRef = useRef(null); const changeRef = useRef(onChange); const lastEmitted = useRef(null);
   changeRef.current = onChange;
+
+  useEffect(() => {
+    if (!signatureEdited.current) setSignature(formatDefaultSignature(userName));
+  }, [userName]);
 
   const editor = useEditor({
     extensions: [
@@ -142,7 +148,7 @@ const RichTextEditor = forwardRef(function RichTextEditor({ value, onChange, lab
       {panel === 'align' && <div className="rich-alignment-options">{[['left', AlignLeft, 'Alinhar à esquerda'], ['center', AlignCenter, 'Centralizar'], ['right', AlignRight, 'Alinhar à direita'], ['justify', AlignJustify, 'Justificar']].map(([value, Icon, name]) => <button type="button" key={value} aria-label={name} aria-pressed={state.align === value} className={state.align === value ? 'active' : ''} onMouseDown={e => e.preventDefault()} onClick={() => { run(c => c.setTextAlign(value)); setPanel(null); }}><Icon size={17}/><span>{name}</span>{state.align === value && <Check size={13}/>}</button>)}<button type="button" onMouseDown={e => e.preventDefault()} onClick={() => { run(c => c.toggleBlockquote()); setPanel(null); }}><Quote size={17}/><span>{state.quote ? 'Remover citação' : 'Inserir citação'}</span></button></div>}
       {panel === 'emoji' && <div className="rich-emoji-grid">{EMOJIS.map(emoji => <button type="button" aria-label={`Inserir emoji ${emoji}`} key={emoji} onMouseDown={e => e.preventDefault()} onClick={() => { run(c => c.insertContent({ type: 'text', text: emoji })); setPanel(null); }}>{emoji}</button>)}</div>}
       {panel === 'link' && <div className="rich-link-fields"><label>Texto exibido<input aria-label="Texto exibido no link" value={linkText} placeholder="Ex.: Acessar documento" onChange={e => setLinkText(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } }}/></label><label>Endereço do link<div><Link2 size={14}/><input aria-label="Endereço do link" ref={urlRef} value={linkUrl} placeholder="https://exemplo.com" onChange={e => setLinkUrl(e.target.value)} onKeyDown={e => { if (e.key === 'Enter') { e.preventDefault(); applyLink(); } }}/></div></label>{linkError && <p className="rich-field-error" role="alert">{linkError}</p>}<div className="rich-panel-actions">{state.link && <button type="button" className="text-button" onClick={() => { run(c => c.extendMarkRange('link').unsetLink()); setPanel(null); }}>Remover link</button>}<button type="button" className="primary-button" onClick={applyLink}><Check size={13}/> Aplicar link</button></div></div>}
-      {panel === 'signature' && <div className="rich-signature-fields"><label>Personalize sua assinatura<textarea aria-label="Texto da assinatura" value={signature} onChange={e => setSignature(e.target.value)} rows={3}/></label><button type="button" className="primary-button wide" disabled={!signature.trim()} onClick={() => { run(c => c.insertContent(plainTextToHtml(`\n\n${signature}`))); setPanel(null); }}><PenLine size={14}/> Adicionar à mensagem</button></div>}
+      {panel === 'signature' && <div className="rich-signature-fields"><label>Personalize sua assinatura<textarea aria-label="Texto da assinatura" value={signature} onChange={e => { signatureEdited.current = true; setSignature(e.target.value); }} rows={3}/></label><button type="button" className="primary-button wide" disabled={!signature.trim()} onClick={() => { run(c => c.insertContent(plainTextToHtml(`\n\n${signature}`))); setPanel(null); }}><PenLine size={14}/> Adicionar à mensagem</button></div>}
     </div>}
     <input type="file" hidden accept="image/png,image/jpeg,image/webp,image/gif" ref={imageRef} onChange={insertImage}/>
   </div>;

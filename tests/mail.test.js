@@ -1,7 +1,7 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { DEFAULT_ACCOUNTS, createInitialMessages, createIncoming } from '../src/data.js';
-import { summarize, filterMessages, validateRecipients, normalize } from '../src/mail.js';
+import { summarize, filterMessages, validateRecipients, normalize, resolveUserProfile } from '../src/mail.js';
 
 const messages = createInitialMessages(1793325600000);
 
@@ -57,4 +57,12 @@ test('Uma mensagem de teste pertence à conta escolhida e aumenta só seu contad
   assert.equal(summarize(next).unread, 70);
   assert.equal(summarize(next, 'study').unread, 7);
   assert.equal(summarize(next, 'work').unread, 12);
+});
+
+test('Perfil do usuário exibe o nome informado e calcula as iniciais com fallback seguro', () => {
+  assert.deepEqual(resolveUserProfile({ name: 'Fernanda' }), { name: 'Fernanda', configuredName: 'Fernanda', initials: 'F' });
+  assert.deepEqual(resolveUserProfile({ name: 'Fernanda Oliveira' }), { name: 'Fernanda Oliveira', configuredName: 'Fernanda Oliveira', initials: 'FO' });
+  assert.deepEqual(resolveUserProfile({ name: '  Maria   Clara  ' }), { name: 'Maria Clara', configuredName: 'Maria Clara', initials: 'MC' });
+  assert.deepEqual(resolveUserProfile({ name: '   ' }), { name: 'Usuário', configuredName: '', initials: 'U' });
+  assert.deepEqual(resolveUserProfile(undefined), { name: 'Usuário', configuredName: '', initials: 'U' });
 });

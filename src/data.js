@@ -83,4 +83,6 @@ export function createIncoming(account, now = Date.now()) {
   return { id: `incoming-${createId()}`, accountId: account.id, sender: t[0], from: t[1], to: account.email, subject: t[2], body: t[3], date: now, folder: 'inbox', read: false, starred: false, attachments: [] };
 }
 
+export const DEFAULT_USER = { name: '' };
+
 export const DEFAULT_SETTINGS = { theme: 'light', density: 'comfortable', notifications: true, sound: false, autoReceive: false };
